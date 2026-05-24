@@ -225,3 +225,30 @@ Every reconciliation run gets a unique `runId`. All transactions and results are
 
 ### 6. Configurable tolerances without code changes
 Tolerances can be overridden at the request level (form body), environment level (`.env`), or fall back to hardcoded defaults — in that priority order.
+
+## Live Deployment
+
+The API is live at: 
+https://reconciliation-engine-j9j2.onrender.com
+
+> Note: The server is hosted on Render's free tier and may take ~30 seconds to wake up on the first request after a period of inactivity.
+
+### Example Requests
+
+**Trigger a reconciliation run:**
+
+POST- https://reconciliation-engine-j9j2.onrender.com/reconcile
+
+**Fetch full report:**
+
+GET- https://reconciliation-engine-j9j2.onrender.com/report/:runId
+
+**Fetch summary:**
+
+GET- https://reconciliation-engine-j9j2.onrender.com/report/:runId/summary
+
+**Fetch unmatched rows:**
+
+GET- https://reconciliation-engine-j9j2.onrender.com/report/:runId/unmatched
+
+All endpoints can be tested using any HTTP client  (e.g. Postman, curl, Thunder Client).
